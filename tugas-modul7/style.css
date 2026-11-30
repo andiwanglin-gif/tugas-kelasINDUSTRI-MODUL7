@@ -1,0 +1,619 @@
+
+
+/* =================================
+   1. PENGATURAN DASAR
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --warna-utama: #1D3557;
+    --warna-judul: #1D3557;
+    --warna-aksen: #E63946;
+    --warna-tautan: #E63946;
+    --warna-latar: #F1FAEE;
+    --warna-teks: #333333;
+    --warna-kartu: #FFFFFF;
+    --warna-garis: #DDDDDD;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    color: var(--warna-teks);
+    background-color: var(--warna-latar);
+    line-height: 1.6;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+/* =================================
+   2. HEADER DAN NAVBAR
+================================= */
+
+header {
+    background-color: var(--warna-utama);
+    color: #FFFFFF;
+    padding: 15px 8%;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-family: 'Poppins', sans-serif;
+    font-size: 22px;
+    color: #FFFFFF;
+}
+
+.menu {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+.menu a {
+    color: #FFFFFF;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.menu a:hover {
+    color: #E63946;
+}
+
+/* =================================
+   3. HERO
+================================= */
+
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    padding: 70px 8%;
+    min-height: 400px;
+}
+
+.hero-teks {
+    flex: 1;
+}
+
+.hero-teks h2 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 38px;
+    color: var(--warna-judul);
+    margin: 10px 0;
+}
+
+.hero-teks p {
+    margin-bottom: 20px;
+}
+
+.sapaan {
+    color: var(--warna-aksen);
+    font-weight: 600;
+}
+
+.hero-gambar {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.hero img {
+    width: 250px;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 6px solid var(--warna-aksen);
+}
+
+/* =================================
+   4. TOMBOL
+================================= */
+
+.tombol {
+    display: inline-block;
+    background-color: var(--warna-aksen);
+    color: #FFFFFF;
+    padding: 12px 22px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.tombol:hover {
+    opacity: 0.8;
+    transform: translateY(-2px);
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    background-color: var(--warna-aksen);
+    color: #FFFFFF;
+    padding: 10px 16px;
+    border-radius: 5px;
+    font-family: inherit;
+    font-weight: 600;
+}
+
+/* =================================
+   5. BAGIAN DAN KARTU
+================================= */
+
+.bagian {
+    padding: 20px 8%;
+}
+
+.kartu {
+    background-color: var(--warna-kartu);
+    padding: 30px;
+    border: 1px solid var(--warna-garis);
+    border-radius: 10px;
+    margin-bottom: 20px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+}
+
+h1, h2, h3 {
+    color: var(--warna-judul);
+    font-family: 'Poppins', sans-serif;
+}
+
+.kartu h2 {
+    margin-bottom: 15px;
+}
+
+.kartu p {
+    margin-bottom: 10px;
+}
+
+/* =================================
+   6. DAFTAR KEAHLIAN
+================================= */
+
+#daftar-skill {
+    padding-left: 25px;
+}
+
+#daftar-skill li {
+    padding: 7px 0;
+    border-bottom: 1px solid var(--warna-garis);
+}
+
+#jumlah-skill {
+    margin-top: 15px;
+    font-weight: 600;
+    color: var(--warna-aksen);
+}
+
+/* =================================
+   7. LINK
+================================= */
+
+a {
+    color: var(--warna-tautan);
+}
+
+/* =================================
+   8. FOOTER
+================================= */
+
+footer {
+    background-color: var(--warna-utama);
+    color: #FFFFFF;
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+}
+
+footer p {
+    color: #FFFFFF;
+}
+
+/* =================================
+   9. FORM DAN INPUT
+================================= */
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0 15px;
+    border: 1px solid var(--warna-garis);
+    border-radius: 5px;
+    font-family: inherit;
+    background-color: var(--warna-kartu);
+    color: var(--warna-teks);
+}
+
+textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+/* =================================
+   10. TOMBOL TEMA DAN FILTER
+================================= */
+
+.tombol-tema {
+    padding: 8px 14px;
+    border: 2px solid #FFFFFF;
+    background-color: transparent;
+    font-size: 0.9rem;
+}
+
+.tombol-tema:hover {
+    background-color: #FFFFFF;
+    color: var(--warna-utama);
+}
+
+.filter {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.filter button {
+    padding: 10px 18px;
+}
+
+.filter button:hover {
+    opacity: 0.8;
+}
+
+/* =================================
+   11. MODE GELAP
+================================= */
+
+body.gelap {
+    --warna-utama: #0D1B2A;
+    --warna-judul: #E3E8EE;
+    --warna-aksen: #FF6B6B;
+    --warna-tautan: #FF8A8A;
+    --warna-latar: #121A24;
+    --warna-teks: #E3E8EE;
+    --warna-kartu: #1B2635;
+    --warna-garis: #34465A;
+}
+
+/* =================================
+   12. RESPONSIVE
+================================= */
+
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+    }
+
+    .menu {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .hero {
+        flex-direction: column-reverse;
+        text-align: center;
+        padding: 40px 6%;
+    }
+
+    .hero-teks h2 {
+        font-size: 30px;
+    }
+
+    .hero img {
+        width: 200px;
+        height: 200px;
+    }
+
+    .bagian {
+        padding: 15px 6%;
+    }
+}
+
+
+/* =================================
+   2. HEADER DAN NAVBAR
+================================= */
+
+header {
+    background-color: var(--warna-utama);
+    color: #FFFFFF;
+    padding: 15px 8%;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-family: 'Poppins', sans-serif;
+    font-size: 22px;
+    color: #FFFFFF;
+}
+
+.menu {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+.menu a {
+    color: #FFFFFF;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.menu a:hover {
+    color: #E63946;
+}
+
+/* =================================
+   3. HERO
+================================= */
+
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    padding: 70px 8%;
+    min-height: 400px;
+}
+
+.hero-teks {
+    flex: 1;
+}
+
+.hero-teks h2 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 38px;
+    color: var(--warna-judul);
+    margin: 10px 0;
+}
+
+.hero-teks p {
+    margin-bottom: 20px;
+}
+
+.sapaan {
+    color: var(--warna-aksen);
+    font-weight: 600;
+}
+
+.hero-gambar {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.hero img {
+    width: 250px;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 6px solid var(--warna-aksen);
+}
+
+/* =================================
+   4. TOMBOL
+================================= */
+
+.tombol {
+    display: inline-block;
+    background-color: var(--warna-aksen);
+    color: #FFFFFF;
+    padding: 12px 22px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.tombol:hover {
+    opacity: 0.8;
+    transform: translateY(-2px);
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    background-color: var(--warna-aksen);
+    color: #FFFFFF;
+    padding: 10px 16px;
+    border-radius: 5px;
+    font-family: inherit;
+    font-weight: 600;
+}
+
+/* =================================
+   5. BAGIAN DAN KARTU
+================================= */
+
+.bagian {
+    padding: 20px 8%;
+}
+
+.kartu {
+    background-color: var(--warna-kartu);
+    padding: 30px;
+    border: 1px solid var(--warna-garis);
+    border-radius: 10px;
+    margin-bottom: 20px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+}
+
+h1, h2, h3 {
+    color: var(--warna-judul);
+    font-family: 'Poppins', sans-serif;
+}
+
+.kartu h2 {
+    margin-bottom: 15px;
+}
+
+.kartu p {
+    margin-bottom: 10px;
+}
+
+/* =================================
+   6. DAFTAR KEAHLIAN
+================================= */
+
+#daftar-skill {
+    padding-left: 25px;
+}
+
+#daftar-skill li {
+    padding: 7px 0;
+    border-bottom: 1px solid var(--warna-garis);
+}
+
+#jumlah-skill {
+    margin-top: 15px;
+    font-weight: 600;
+    color: var(--warna-aksen);
+}
+
+/* =================================
+   7. LINK
+================================= */
+
+a {
+    color: var(--warna-tautan);
+}
+
+/* =================================
+   8. FOOTER
+================================= */
+
+footer {
+    background-color: var(--warna-utama);
+    color: #FFFFFF;
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+}
+
+footer p {
+    color: #FFFFFF;
+}
+
+/* =================================
+   9. FORM DAN INPUT
+================================= */
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0 15px;
+    border: 1px solid var(--warna-garis);
+    border-radius: 5px;
+    font-family: inherit;
+    background-color: var(--warna-kartu);
+    color: var(--warna-teks);
+}
+
+textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+/* =================================
+   10. TOMBOL TEMA DAN FILTER
+================================= */
+
+.tombol-tema {
+    padding: 8px 14px;
+    border: 2px solid #FFFFFF;
+    background-color: transparent;
+    font-size: 0.9rem;
+}
+
+.tombol-tema:hover {
+    background-color: #FFFFFF;
+    color: var(--warna-utama);
+}
+
+.filter {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.filter button {
+    padding: 10px 18px;
+}
+
+.filter button:hover {
+    opacity: 0.8;
+}
+
+/* =================================
+   11. MODE GELAP
+================================= */
+
+body.gelap {
+    --warna-utama: #0D1B2A;
+    --warna-judul: #E3E8EE;
+    --warna-aksen: #FF6B6B;
+    --warna-tautan: #FF8A8A;
+    --warna-latar: #121A24;
+    --warna-teks: #E3E8EE;
+    --warna-kartu: #1B2635;
+    --warna-garis: #34465A;
+}
+
+/* =================================
+   12. RESPONSIVE
+================================= */
+
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+    }
+
+    .menu {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .hero {
+        flex-direction: column-reverse;
+        text-align: center;
+        padding: 40px 6%;
+    }
+
+    .hero-teks h2 {
+        font-size: 30px;
+    }
+
+    .hero img {
+        width: 200px;
+        height: 200px;
+    }
+
+    .bagian {
+        padding: 15px 6%;
+    }
+}
