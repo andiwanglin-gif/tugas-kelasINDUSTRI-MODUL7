@@ -1,108 +1,71 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Andi Pratama | Beranda</title>
-
-    <link rel="icon" href="img/foto-profil.png">
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    <title>Andika Putra Pratama | Proyek</title>
 
     <link rel="stylesheet" href="style.css">
     <script src="main.js" defer></script>
 </head>
-
 <body>
 
-    <!-- HEADER -->
     <header>
         <nav class="navbar">
-            <h1 class="logo">Andik Pratama</h1>
+            <h1 class="logo">Andika Putra Pratama</h1>
 
             <ul class="menu">
                 <li><a href="index.html">Beranda</a></li>
                 <li><a href="proyek.html">Proyek</a></li>
                 <li><a href="kontak.html">Kontak</a></li>
+                <li><a href="kalkulator.html">Kalkulator</a></li>
             </ul>
 
-            <button id="tombol-tema" class="tombol-tema">
+            <button id="tombol-tema" class="tombol-tema" type="button">
                 Mode Gelap
             </button>
         </nav>
     </header>
 
-    <!-- HERO -->
     <main>
-        <section class="hero">
-            <div class="hero-teks">
-                <p class="sapaan">Halo, selamat datang!</p>
+        <section class="bagian">
 
-                <h2>Saya Andi Pratama</h2>
+            <div class="kartu">
+                <h2>Proyek Saya</h2>
 
                 <p>
-                    Saya seorang pelajar yang tertarik dengan dunia
-                    teknologi, desain, dan pengembangan website.
-                    Saya sedang belajar membuat website menggunakan
-                    HTML, CSS, dan JavaScript.
-                </p>
-
-                <a href="proyek.html" class="tombol">
-                    Lihat Proyek Saya
-                </a>
-            </div>
-
-            <div class="hero-gambar">
-                <img src="poto.jpeg" alt="Foto profil Andi Pratama">
-            </div>
-        </section>
-
-        <!-- TENTANG SAYA -->
-        <section class="bagian">
-            <div class="kartu">
-                <h2>Tentang Saya</h2>
-
-                <p>
-                    Perkenalkan, nama saya Andika Putra Pratama.
-                    Saya memiliki minat dalam bidang pemrograman
-                    dan desain. Saya senang mempelajari hal baru,
-                    mencoba membuat proyek, dan mengembangkan
-                    kemampuan saya di bidang teknologi.
+                    Berikut adalah beberapa proyek yang telah saya
+                    kerjakan selama mempelajari HTML, CSS, dan JavaScript.
+                    Pilih kategori untuk melihat proyek berdasarkan
+                    bahasa pemrograman.
                 </p>
             </div>
-        </section>
 
-        <!-- KEAHLIAN -->
-        <section class="bagian">
-            <div class="kartu">
-                <h2>Keahlian</h2>
+            <div class="filter">
+                <button class="tombol-filter aktif" data-filter="Semua">
+                    Semua
+                </button>
 
-                <ul id="daftar-skill"></ul>
+                <button class="tombol-filter" data-filter="HTML">
+                    HTML
+                </button>
 
-                <p id="jumlah-skill"></p>
+                <button class="tombol-filter" data-filter="CSS">
+                    CSS
+                </button>
+
+                <button class="tombol-filter" data-filter="JavaScript">
+                    JavaScript
+                </button>
             </div>
-        </section>
 
-        <!-- PENUTUP -->
-        <section class="bagian">
-            <div class="kartu">
-                <h2>Tujuan Saya</h2>
+            <div id="daftar-proyek" class="grid-proyek"></div>
 
-                <p>
-                    Saya ingin terus belajar dan mengembangkan
-                    kemampuan dalam membuat website yang menarik,
-                    responsif, dan mudah digunakan.
-                </p>
-            </div>
+            <p id="jumlah-proyek"></p>
+
         </section>
     </main>
 
-    <!-- FOOTER -->
     <footer>
         <p>&copy; 2026 Andika Putra Pratama. Semua Hak Dilindungi.</p>
     </footer>

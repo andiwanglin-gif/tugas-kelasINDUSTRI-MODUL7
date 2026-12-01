@@ -1,147 +1,268 @@
-// JavaScript portofolio
+// 1. DATA KEAHLIAN
 
-// 1. Daftar keahlian
 const skills = [
-  { nama: "HTML", level: "Menengah" },
-  { nama: "CSS", level: "Menengah" },
-  { nama: "Git dan GitHub", level: "Dasar" },
-  { nama: "Desain poster dengan Canva", level: "Mahir" },
-  { nama: "JavaScript", level: "Dasar" }
+    { nama: "HTML", level: "Menengah" },
+    { nama: "CSS", level: "Menengah" },
+    { nama: "Git dan GitHub", level: "Dasar" },
+    { nama: "Desain Canva", level: "Mahir" },
+    { nama: "JavaScript", level: "Dasar" }
 ];
 
 const daftarSkill = document.querySelector("#daftar-skill");
 const jumlahSkill = document.querySelector("#jumlah-skill");
 
 if (daftarSkill) {
-  skills.forEach((skill) => {
-    const item = document.createElement("li");
-    item.textContent = `${skill.nama} - ${skill.level}`;
-    daftarSkill.appendChild(item);
-  });
+    skills.forEach((skill) => {
+        const item = document.createElement("li");
+        item.textContent = `${skill.nama} - ${skill.level}`;
+        daftarSkill.appendChild(item);
+    });
 
-  if (jumlahSkill) {
     jumlahSkill.textContent = `Jumlah keahlian: ${skills.length}`;
-  }
 }
 
-// 2. Tombol mode gelap
+
+// 2. MODE GELAP
+
 const tombolTema = document.querySelector("#tombol-tema");
 
+if (localStorage.getItem("tema") === "gelap") {
+    document.body.classList.add("gelap");
+}
+
+function updateTema() {
+    if (!tombolTema) return;
+
+    tombolTema.textContent =
+        document.body.classList.contains("gelap")
+            ? "Mode Terang"
+            : "Mode Gelap";
+}
+
+updateTema();
+
 if (tombolTema) {
-  tombolTema.addEventListener("click", () => {
-    document.body.classList.toggle("gelap");
+    tombolTema.addEventListener("click", () => {
+        document.body.classList.toggle("gelap");
 
-    if (document.body.classList.contains("gelap")) {
-      tombolTema.textContent = "Mode Terang";
-    } else {
-      tombolTema.textContent = "Mode Gelap";
-    }
-  });
+        localStorage.setItem(
+            "tema",
+            document.body.classList.contains("gelap")
+                ? "gelap"
+                : "terang"
+        );
+
+        updateTema();
+    });
 }
 
-// 3. Penghitung karakter pesan
-const pesan = document.querySelector("#pesan");
-const hitungKarakter = document.querySelector("#hitung-karakter");
 
-if (pesan && hitungKarakter) {
-  pesan.addEventListener("input", () => {
-    hitungKarakter.textContent =
-      `${pesan.value.length}/300 karakter`;
-  });
-}
+// 3. DATA PROYEK
 
-// 4. Daftar proyek dan filter
 const proyek = [
-  {
-    judul: "Halaman Profil Pertama",
-    kategori: "HTML",
-    gambar: "img/proyek-profil.png",
-    alt: "Tangkapan layar halaman profil Andi Pratama",
-    deskripsi: "Halaman web pertama saya, dibuat dengan HTML dasar."
-  },
-  {
-    judul: "Form Kontak",
-    kategori: "HTML",
-    gambar: "img/proyek-kontak.png",
-    alt: "Tangkapan layar form kontak berisi lima isian",
-    deskripsi: "Form dengan label dan validasi bawaan browser."
-  },
-  {
-    judul: "Tabel Jadwal Belajar",
-    kategori: "HTML",
-    gambar: "img/proyek-jadwal.png",
-    alt: "Tangkapan layar tabel jadwal belajar mandiri",
-    deskripsi: "Jadwal belajar mingguan dengan thead dan tbody."
-  },
-  {
-    judul: "Portofolio Responsif",
-    kategori: "CSS",
-    gambar: "img/proyek-responsif.png",
-    alt: "Tangkapan layar portofolio di ponsel dan laptop",
-    deskripsi: "Rapi di ponsel, tablet, dan laptop dengan Flexbox."
-  },
-  {
-    judul: "Kalkulator Nilai Rapor",
-    kategori: "JavaScript",
-    gambar: "img/proyek-kalkulator.png",
-    alt: "Tangkapan layar hasil kalkulator nilai di Console",
-    deskripsi: "Rata-rata dan predikat nilai dengan fungsi JavaScript."
-  },
-  {
-    judul: "Lima Soal Logika",
-    kategori: "JavaScript",
-    gambar: "img/proyek-logika.png",
-    alt: "Tangkapan layar hasil uji lima soal logika",
-    deskripsi: "Lima fungsi logika yang masing-masing diuji 3 masukan."
-  }
+    {
+        judul: "Halaman Profil Pertama",
+        kategori: "HTML",
+        deskripsi: "Halaman web pertama saya menggunakan HTML dasar."
+    },
+    {
+        judul: "Form Kontak",
+        kategori: "HTML",
+        deskripsi: "Form yang berisi nama, email, dan pesan."
+    },
+    {
+        judul: "Tabel Jadwal Belajar",
+        kategori: "HTML",
+        deskripsi: "Membuat tabel jadwal belajar menggunakan HTML."
+    },
+    {
+        judul: "Portofolio Responsif",
+        kategori: "CSS",
+        deskripsi: "Mengatur tampilan website menggunakan CSS."
+    },
+    {
+        judul: "Mode Gelap",
+        kategori: "JavaScript",
+        deskripsi: "Mengubah tampilan website dengan JavaScript."
+    },
+    {
+        judul: "Kalkulator Nilai Rapor",
+        kategori: "JavaScript",
+        deskripsi: "Menghitung nilai rata-rata dan predikat siswa."
+    }
 ];
+
+
+// 4. FILTER PROYEK
 
 const daftarProyek = document.querySelector("#daftar-proyek");
 const jumlahProyek = document.querySelector("#jumlah-proyek");
+const tombolFilter = document.querySelectorAll("[data-filter]");
 
-// Fungsi membuat kartu proyek
-function buatKartu(item) {
-  return `
-    <article class="kartu">
-      <span class="label">${item.kategori}</span>
-      <h3>${item.judul}</h3>
-      <img src="${item.gambar}" alt="${item.alt}" width="280">
-      <p>${item.deskripsi}</p>
-    </article>
-  `;
-}
+function tampilkanProyek(kategori = "Semua") {
+    if (!daftarProyek) return;
 
-// Fungsi menampilkan proyek
-function tampilkanProyek(daftar) {
-  const semuaKartu = daftar.map((item) => buatKartu(item));
+    const hasil = kategori === "Semua"
+        ? proyek
+        : proyek.filter(item => item.kategori === kategori);
 
-  daftarProyek.innerHTML = semuaKartu.join("");
+    daftarProyek.innerHTML = "";
 
-  jumlahProyek.textContent =
-    `Menampilkan ${daftar.length} dari ${proyek.length} proyek`;
-}
+    hasil.forEach(item => {
+        const kartu = document.createElement("article");
+        kartu.className = "kartu kartu-proyek";
 
-// Fungsi memasang filter
-function pasangFilter(idTombol, kategori) {
-  const tombol = document.querySelector(idTombol);
+        const label = document.createElement("span");
+        label.className = "label";
+        label.textContent = item.kategori;
 
-  if (tombol) {
-    tombol.addEventListener("click", () => {
-      if (kategori === "Semua") {
-        tampilkanProyek(proyek);
-      } else {
-        tampilkanProyek(
-          proyek.filter((item) => item.kategori === kategori)
-        );
-      }
+        const judul = document.createElement("h3");
+        judul.textContent = item.judul;
+
+        const deskripsi = document.createElement("p");
+        deskripsi.textContent = item.deskripsi;
+
+        kartu.append(label, judul, deskripsi);
+        daftarProyek.appendChild(kartu);
     });
-  }
+
+    if (jumlahProyek) {
+        jumlahProyek.textContent =
+            `Menampilkan ${hasil.length} dari ${proyek.length} proyek`;
+    }
 }
 
-// Menjalankan tampilan dan filter proyek
-if (daftarProyek && jumlahProyek) {
-  tampilkanProyek(proyek);
+if (daftarProyek) {
+    tampilkanProyek();
 
-  pasangFilter("#filter-semua", "Semua");
-  pasangFilter("#filter-javascript", "JavaScript");
+    tombolFilter.forEach(tombol => {
+        tombol.addEventListener("click", () => {
+            tombolFilter.forEach(item =>
+                item.classList.remove("aktif")
+            );
+
+            tombol.classList.add("aktif");
+
+            tampilkanProyek(tombol.dataset.filter);
+        });
+    });
+}
+
+
+// 5. PENGHITUNG KARAKTER KONTAK
+
+const inputPesan = document.querySelector("#pesan");
+const hitungKarakter = document.querySelector("#hitung-karakter");
+
+if (inputPesan && hitungKarakter) {
+    inputPesan.addEventListener("input", () => {
+        hitungKarakter.textContent =
+            `${inputPesan.value.length}/300 karakter`;
+    });
+}
+
+
+// 6. FORM KONTAK
+
+const formKontak = document.querySelector("#form-kontak");
+
+if (formKontak) {
+    formKontak.addEventListener("submit", (event) => {
+        event.preventDefault();
+
+        const nama = document.querySelector("#nama").value.trim();
+        const email = document.querySelector("#email").value.trim();
+        const pesan = document.querySelector("#pesan").value.trim();
+
+        const status = document.querySelector("#status-kontak");
+
+        // Ganti dengan email milikmu
+        const emailTujuan = "emailkamu@gmail.com";
+
+        if (!nama || !email || !pesan) {
+            status.textContent = "Semua kolom harus diisi.";
+            return;
+        }
+
+        const subjek = encodeURIComponent(`Pesan dari ${nama}`);
+
+        const isi = encodeURIComponent(
+            `Nama: ${nama}\nEmail: ${email}\n\nPesan:\n${pesan}`
+        );
+
+        status.textContent = "Membuka aplikasi email...";
+
+        window.location.href =
+            `mailto:${emailTujuan}?subject=${subjek}&body=${isi}`;
+    });
+}
+
+
+// 7. KALKULATOR NILAI RAPOR
+
+const formKalkulator = document.querySelector("#form-kalkulator");
+
+if (formKalkulator) {
+    formKalkulator.addEventListener("submit", (event) => {
+        event.preventDefault();
+
+        const nama = document.querySelector("#nama-siswa").value.trim();
+        const kelas = document.querySelector("#kelas-siswa").value.trim();
+
+        const tugas = Number(document.querySelector("#nilai-tugas").value);
+        const uts = Number(document.querySelector("#nilai-uts").value);
+        const uas = Number(document.querySelector("#nilai-uas").value);
+        const hadir = Number(document.querySelector("#kehadiran").value);
+
+        const pesanError = document.querySelector("#pesan-error");
+
+        const nilai = [tugas, uts, uas, hadir];
+
+        if (
+            !nama ||
+            !kelas ||
+            nilai.some(n => !Number.isFinite(n) || n < 0 || n > 100)
+        ) {
+            pesanError.textContent =
+                "Masukkan data dengan benar. Nilai harus 0 sampai 100.";
+            return;
+        }
+
+        pesanError.textContent = "";
+
+        // Menghitung rata-rata
+        const rata = (tugas + uts + uas) / 3;
+
+        // Menentukan predikat
+        let predikat;
+
+        if (rata >= 90) {
+            predikat = "A";
+        } else if (rata >= 80) {
+            predikat = "B";
+        } else if (rata >= 70) {
+            predikat = "C";
+        } else {
+            predikat = "D";
+        }
+
+        // Menampilkan hasil
+        document.querySelector("#hasil-nama").textContent =
+            `Nama: ${nama}`;
+
+        document.querySelector("#hasil-kelas").textContent =
+            `Kelas: ${kelas}`;
+
+        document.querySelector("#hasil-rata").textContent =
+            rata.toFixed(2);
+
+        document.querySelector("#hasil-predikat").textContent =
+            predikat;
+
+        document.querySelector("#hasil-status").textContent =
+            rata >= 75 ? "Lulus KKM" : "Belum Lulus KKM";
+
+        document.querySelector("#hasil-hadir").textContent =
+            `${hadir}%`;
+    });
 }

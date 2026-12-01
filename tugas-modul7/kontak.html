@@ -1,26 +1,15 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Andika Putra Pratama | Kontak</title>
 
-    <title>Andika Putra Pratama | Proyek</title>
-
-    <link rel="icon" href="img /foto-profil.png">
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
-
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="style.css">
     <script src="main.js" defer></script>
 </head>
-
 <body>
 
-    <!-- HEADER -->
     <header>
         <nav class="navbar">
             <h1 class="logo">Andika Putra Pratama</h1>
@@ -29,53 +18,65 @@
                 <li><a href="index.html">Beranda</a></li>
                 <li><a href="proyek.html">Proyek</a></li>
                 <li><a href="kontak.html">Kontak</a></li>
+                <li><a href="kalkulator.html">Kalkulator</a></li>
             </ul>
 
-            <button id="tombol-tema" class="tombol-tema">
+            <button id="tombol-tema" class="tombol-tema" type="button">
                 Mode Gelap
             </button>
         </nav>
     </header>
 
-    <!-- KONTEN UTAMA -->
     <main>
         <section class="bagian">
-            <div class="kartu">
-                <h2>Proyek Saya</h2>
+            <div class="kartu form-kontak">
+
+                <h2>Hubungi Saya</h2>
 
                 <p>
-                    Berikut adalah beberapa proyek yang telah saya
-                    kerjakan selama mempelajari HTML, CSS, dan JavaScript.
-                    Pilih kategori untuk melihat proyek berdasarkan
-                    bahasa pemrograman.
+                    Silakan isi formulir berikut untuk mengirim pesan.
                 </p>
+
+                <form id="form-kontak">
+
+                    <label for="nama">Nama</label>
+                    <input
+                        type="text"
+                        id="nama"
+                        placeholder="Masukkan nama"
+                        required
+                    >
+
+                    <label for="email">Email</label>
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Masukkan email"
+                        required
+                    >
+
+                    <label for="pesan">Pesan</label>
+                    <textarea
+                        id="pesan"
+                        maxlength="300"
+                        placeholder="Tulis pesan maksimal 300 karakter"
+                        required
+                    ></textarea>
+
+                    <p id="hitung-karakter">0/300 karakter</p>
+
+                    <button type="submit" class="tombol">
+                        Kirim Pesan
+                    </button>
+
+                    <p id="status-kontak"></p>
+
+                </form>
+
             </div>
-
-            <!-- FILTER PROYEK -->
-            <div class="filter">
-                <button id="filter-semua" class="tombol-filter aktif">
-                    Semua
-                </button>
-
-                <button id="filter-html" class="tombol-filter">
-                    HTML
-                </button>
-
-                <button id="filter-css" class="tombol-filter">
-                    CSS
-                </button>
-
-                <button id="filter-javascript" class="tombol-filter">
-                    JavaScript
-                </button>
-            </div>
-
-            <!-- DAFTAR PROYEK DARI JAVASCRIPT -->
-            <div id="daftar-proyek" class="grid-proyek"></div>
         </section>
     </main>
 
-    <!-- FOOTER -->
     <footer>
         <p>&copy; 2026 Andika Putra Pratama. Semua Hak Dilindungi.</p>
     </footer>
